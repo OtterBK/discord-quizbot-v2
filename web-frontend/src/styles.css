@@ -793,9 +793,11 @@ select.sort-select {
   box-shadow: var(--shadow); padding: 6px; display: flex; flex-direction: column; gap: 2px;
   min-width: 190px;
 }
-.utility-menu-dropdown button {
+.utility-menu-dropdown button,
+.utility-menu-dropdown a {
   border: none; background: transparent; color: var(--ink-dim); text-align: left;
   font-size: 12.5px; font-weight: 600; padding: 9px 10px; border-radius: 8px;
-  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none;
 }
-.utility-menu-dropdown button:hover { background: var(--surface-sunken); color: var(--ink); }
+.utility-menu-dropdown button:hover,
+.utility-menu-dropdown a:hover { background: var(--surface-sunken); color: var(--ink); }

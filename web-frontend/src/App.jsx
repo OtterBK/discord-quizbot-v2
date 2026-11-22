@@ -191,6 +191,10 @@ export default function App() {
                   <button type="button" onClick={shareBot}>
                     {shareCopied ? '✓ 초대 링크가 복사됐어요' : '🔗 봇 공유하기'}
                   </button>
+                  {/* 개인정보 처리방침(2026-11-22) - 로그인 없이 열리는 공개 페이지(/privacy, web_express_app.ts) */}
+                  <a href="/privacy" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>
+                    🔒 개인정보 처리방침
+                  </a>
                 </div>
               </>
             )}

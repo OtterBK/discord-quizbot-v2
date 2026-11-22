@@ -18,6 +18,7 @@
 //진입점이 SelectUIModeUI로 옮겨가면서 세션 하나로 여러 모드를 오갈 수 있어야 함).
 
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
 const logger = require('../../../utility/logger.js')('WebExpressApp');
 const { SYSTEM_CONFIG, QUIZ_TAG, DEV_QUIZ_TAG } = require('../../../config/system_setting.js');
@@ -777,6 +778,25 @@ exports.start = (): any =>
   app.get(['/presets', '/presets/*'], (req: any, res: any) =>
   {
     res.sendFile(path.join(SYSTEM_CONFIG.WEB_FRONTEND_DIST_PATH, 'presets.html'));
+  });
+
+  //개인정보 처리방침 공개 페이지(2026-11-22, Discord Privileged Intent 재승인 신청용) - 로그인 세션 없이 열려야
+  //해서 requireWebSession을 걸지 않는다. web-frontend/public/privacy.html(빌드 시 dist/로 복사)의
+  //__SUPPORT_SERVER_URL__ 자리표시자를 SYSTEM_CONFIG.SUPPORT_SERVER_URL로 치환해서 내려준다(연락처를
+  //지원 서버 링크 하나로 관리). /privacy_policy는 구 웹서버(web/web_manager.js, 현재 미사용) 시절 주소 호환용,
+  ///privacy.html은 express.static이 치환 안 된 원본을 내려주지 않도록 여기서 먼저 가로채는 용도.
+  app.get(['/privacy', '/privacy_policy', '/privacy.html'], async (req: any, res: any) =>
+  {
+    try
+    {
+      const template = await fs.promises.readFile(path.join(SYSTEM_CONFIG.WEB_FRONTEND_DIST_PATH, 'privacy.html'), 'utf8');
+      res.type('html').send(template.split('__SUPPORT_SERVER_URL__').join(SYSTEM_CONFIG.SUPPORT_SERVER_URL));
+    }
+    catch(err: any)
+    {
+      logger.error(`Failed to serve privacy policy page, err: ${err.message}`);
+      res.status(404).send('Not Found');
+    }
   });
 
   app.use(express.static(SYSTEM_CONFIG.WEB_FRONTEND_DIST_PATH));

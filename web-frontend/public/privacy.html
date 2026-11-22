@@ -1,0 +1,181 @@
+<!doctype html>
+<!--
+  개인정보 처리방침 공개 페이지 (2026-11-22, Discord Privileged Intent 재승인 신청용).
+  web-frontend/public/ 아래에 있어 Vite 빌드 시 dist/에 그대로 복사됨(React 번들 미사용 - 로그인 세션 없이 열려야 함).
+  아래 링크의 지원 서버 URL 자리표시자는 web_express_app.ts의 /privacy 라우트가 SYSTEM_CONFIG.SUPPORT_SERVER_URL로 치환해서 내려준다.
+  기존 web/privacy_policy.html(구 웹서버, 현재 미사용)을 실제 저장 항목에 맞게 갱신한 버전.
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보 처리방침 | Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #F5F5F1; --surface: #FFFFFF; --border: #DEDCD3; --ink: #1C1D22; --ink-dim: #5B5C63;
+      --primary: #3B82F6; --primary-ink: #1D4ED8; --primary-bg: #DBEAFE;
+      --font-ui: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14151C; --surface: #1D1F28; --border: #2E313E; --ink: #EEEDE6; --ink-dim: #9C9DA6;
+        --primary: #5B9BFF; --primary-ink: #EAF2FF; --primary-bg: #1E2A44;
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); line-height: 1.7; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    h2 { font-size: 1.05rem; margin: 28px 0 8px; }
+    p, li { color: var(--ink); }
+    .meta { color: var(--ink-dim); font-size: 0.9rem; margin: 0 0 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 8px 0; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--primary-bg); }
+    .lang-switch { display: flex; gap: 8px; margin-bottom: 16px; }
+    .lang-switch button {
+      font: inherit; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); cursor: pointer;
+    }
+    .lang-switch button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .lang { display: none; }
+    .lang.active { display: block; }
+    a { color: var(--primary); }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="lang-switch">
+    <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
+
+  <div class="card">
+    <section class="lang active" id="ko" lang="ko">
+      <h1>퀴즈봇 개인정보 처리방침</h1>
+      <p class="meta">시행일: 2026년 11월 22일</p>
+
+      <p>퀴즈봇(이하 "봇")은 Discord 개인정보 처리방침과 개발자 정책을 준수하며, 서비스 제공에 꼭 필요한 최소한의 정보만 처리합니다.</p>
+
+      <h2>1. 처리 목적</h2>
+      <p>봇은 다음 목적으로만 정보를 처리하며, 목적이 바뀌는 경우 사전에 고지합니다.</p>
+      <ul>
+        <li>퀴즈 진행 및 정답 확인</li>
+        <li>유저 퀴즈 제작·관리, 퀴즈 추천, 랜덤 퀴즈 프리셋</li>
+        <li>서버별 설정 저장, 멀티플레이 대결 및 순위표</li>
+        <li>멀티플레이 채팅 신고 처리 및 이용 제한(밴) 관리</li>
+      </ul>
+
+      <h2>2. 수집·저장하는 정보</h2>
+      <div class="table-wrap">
+      <table>
+        <tr><th>항목</th><th>용도</th><th>저장 위치</th></tr>
+        <tr><td>Discord 사용자 ID</td><td>퀴즈 제작자, 추천, 프리셋, 신고, 이용 제한 기록</td><td>데이터베이스</td></tr>
+        <tr><td>Discord 사용자 이름·프로필 이미지 주소</td><td>유저 퀴즈 제작자 표시</td><td>데이터베이스</td></tr>
+        <tr><td>Discord 서버 ID·서버 이름</td><td>서버 설정, 멀티플레이 순위표</td><td>데이터베이스</td></tr>
+        <tr><td>퀴즈 진행 채널의 채팅 메시지</td><td>정답 확인, 힌트(ㅎ)·스킵(ㅅ) 요청 인식</td><td><b>저장하지 않음</b> (메모리에서 확인 후 즉시 폐기)</td></tr>
+        <tr><td>신고된 멀티플레이 채팅 내용·작성자 ID, 신고 사유·신고자 ID</td><td>신고 검토 및 이용 제한</td><td>데이터베이스 (신고가 접수된 경우에만)</td></tr>
+        <tr><td>웹 페이지 로그인 세션</td><td>퀴즈 선택·제작 웹 페이지 이용</td><td>서버 메모리 (일정 시간 후 만료)</td></tr>
+      </table>
+      </div>
+
+      <h2>3. 채팅 메시지(Message Content) 처리</h2>
+      <ul>
+        <li>봇은 <b>퀴즈가 진행 중인 채널에서, 문제의 정답을 받는 동안에만</b> 메시지를 읽습니다. 그 외 메시지는 읽지 않습니다.</li>
+        <li>읽은 메시지는 정답 여부만 확인한 뒤 즉시 폐기되며, 데이터베이스·파일·로그에 저장되지 않습니다.</li>
+        <li>메시지 내용은 제3자에게 제공되지 않으며, 기계 학습이나 AI 모델 훈련에 사용되지 않습니다.</li>
+        <li><b>거부 방법:</b> 서버 설정의 [메시지 입력 감지] 옵션을 끄면 봇은 메시지를 전혀 읽지 않습니다. 이 경우 <code>/답</code> 명령어로 정답을 제출할 수 있습니다.</li>
+      </ul>
+
+      <h2>4. 보유 기간 및 파기</h2>
+      <ul>
+        <li>데이터베이스에 저장된 정보는 서비스 제공 기간 동안 보유하며, 이용자가 요청하면 지체 없이 삭제합니다.</li>
+        <li>사용자 ID 삭제를 요청하면 해당 사용자가 만든 퀴즈와 관련 기록도 함께 삭제되며 복구할 수 없습니다.</li>
+        <li>파기 방법: 데이터베이스에서 영구 삭제</li>
+      </ul>
+
+      <h2>5. 제3자 제공</h2>
+      <p>봇은 수집한 정보를 제3자에게 제공하거나 판매하지 않습니다.</p>
+
+      <h2>6. 처리방침 변경</h2>
+      <p>내용이 추가·삭제·수정되는 경우 시행 7일 전부터 봇 공지사항을 통해 알립니다.</p>
+
+      <h2>7. 문의 및 삭제 요청</h2>
+      <p>개인정보 관련 문의나 삭제 요청은 <a href="__SUPPORT_SERVER_URL__" target="_blank" rel="noopener noreferrer">퀴즈봇 지원 서버</a>로 해 주세요.</p>
+    </section>
+
+    <section class="lang" id="en" lang="en">
+      <h1>QuizBot Privacy Policy</h1>
+      <p class="meta">Effective date: November 22, 2026</p>
+
+      <p>QuizBot ("the bot") complies with the Discord Privacy Policy and Developer Policy, and processes only the minimum information needed to provide its service.</p>
+
+      <h2>1. Purpose of processing</h2>
+      <p>The bot processes information only for the following purposes. We will give advance notice if these purposes change.</p>
+      <ul>
+        <li>Running quizzes and checking answers</li>
+        <li>Creating and managing user quizzes, quiz likes, random quiz presets</li>
+        <li>Saving per-server settings, multiplayer matches and leaderboards</li>
+        <li>Handling reports of multiplayer chat and managing bans</li>
+      </ul>
+
+      <h2>2. Information we collect and store</h2>
+      <div class="table-wrap">
+      <table>
+        <tr><th>Data</th><th>Purpose</th><th>Where it is kept</th></tr>
+        <tr><td>Discord user ID</td><td>Quiz creator, likes, presets, reports, ban records</td><td>Database</td></tr>
+        <tr><td>Discord username and avatar URL</td><td>Showing the creator of a user quiz</td><td>Database</td></tr>
+        <tr><td>Discord server ID and server name</td><td>Server settings, multiplayer leaderboard</td><td>Database</td></tr>
+        <tr><td>Chat messages in the quiz channel</td><td>Checking answers, recognizing hint ("ㅎ") and skip ("ㅅ") requests</td><td><b>Not stored</b> (checked in memory and discarded immediately)</td></tr>
+        <tr><td>Reported multiplayer chat text and its sender ID, report reason and reporter ID</td><td>Reviewing reports and applying bans</td><td>Database (only when a report is submitted)</td></tr>
+        <tr><td>Web page login session</td><td>Using the quiz selection / quiz editor web pages</td><td>Server memory (expires after a set time)</td></tr>
+      </table>
+      </div>
+
+      <h2>3. Message Content</h2>
+      <ul>
+        <li>The bot reads messages <b>only in the channel where a quiz is running, and only while a question is accepting answers</b>. It ignores all other messages.</li>
+        <li>Each message is checked against the answer and then discarded immediately. Message content is never written to a database, file or log.</li>
+        <li>Message content is never shared with third parties and is never used to train machine learning or AI models.</li>
+        <li><b>How to opt out:</b> turn off the "Message input detection" option in the bot's server settings and the bot will not read any messages. Answers can then be submitted with the <code>/답</code> (answer) slash command.</li>
+      </ul>
+
+      <h2>4. Retention and deletion</h2>
+      <ul>
+        <li>Information stored in the database is kept while the service is provided and is deleted without delay at the user's request.</li>
+        <li>When a user asks for their user ID to be deleted, the quizzes they created and related records are deleted as well and cannot be recovered.</li>
+        <li>Deletion method: permanent deletion from the database</li>
+      </ul>
+
+      <h2>5. Third parties</h2>
+      <p>The bot does not share or sell collected information to third parties.</p>
+
+      <h2>6. Changes to this policy</h2>
+      <p>Any additions, removals or changes will be announced through the bot's notices at least 7 days before they take effect.</p>
+
+      <h2>7. Contact and deletion requests</h2>
+      <p>For privacy questions or deletion requests, please contact us on the <a href="__SUPPORT_SERVER_URL__" target="_blank" rel="noopener noreferrer">QuizBot support server</a>.</p>
+    </section>
+  </div>
+</main>
+<script>
+  (function ()
+  {
+    var buttons = document.querySelectorAll('.lang-switch button');
+    function show(lang)
+    {
+      document.querySelectorAll('.lang').forEach(function (el) { el.classList.toggle('active', el.id === lang); });
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+      document.documentElement.lang = lang;
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.lang); }); });
+    var initial = (location.hash === '#en' || (location.hash !== '#ko' && !/^ko/i.test(navigator.language || ''))) ? 'en' : 'ko';
+    show(initial);
+  })();
+</script>
+</body>
+</html>
